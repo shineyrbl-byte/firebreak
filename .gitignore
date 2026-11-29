@@ -12,3 +12,4 @@ video/*.wav
 video/*.mp4
 video/marks.json
 video/state.json
+eval/images
