@@ -11,7 +11,9 @@ electric toothbrushes, kids' toys. Thrown in the bin, they get crushed in the lo
 
 Firebreak tells you in seconds whether something you're about to throw away hides a battery, how risky it is, how to prepare it, and where the nearest drop-off point is.
 
-> Built for **Arbiter Hacks V1**, Theme Track: **Rethinking Waste**.
+> ✅ **Submitted** to **Arbiter Hacks V1**, Theme Track: **Rethinking Waste**, on 29 Nov 2026 (deadline 21 Dec 2026).
+>
+> Submission includes: public repo · [demo video (2:09)](https://youtu.be/_kz3jwuPfrY) · written description ([SUBMISSION.md](SUBMISSION.md)) · Theme-track paragraph (below).
 
 **▶ Live:** https://firebreak-one.vercel.app · **🎬 Video:** https://youtu.be/_kz3jwuPfrY
 

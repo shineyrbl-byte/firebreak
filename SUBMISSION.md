@@ -1,6 +1,6 @@
 # Devpost submission: Arbiter Hacks V1, **Theme Track: Rethinking Waste**
 
-> Deadline: **21 Dec 2026, 10:30 AM IST**. Register for the **Theme** track (one track only). Solo is allowed (team of 1 to 4).
+> ✅ **Submitted on Devpost 29 Nov 2026**, Theme Track: Rethinking Waste. Deadline was 21 Dec 2026, 10:30 AM IST.
 
 **Project name:** Firebreak
 
