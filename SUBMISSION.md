@@ -9,7 +9,7 @@
 **Links**
 - Try it (free, no account): https://firebreak-one.vercel.app
 - Code (public): https://github.com/shineyrbl-byte/firebreak
-- Video: _paste YouTube link_ (2:08)
+- Video: https://youtu.be/_kz3jwuPfrY (public, 2:09)
 
 **Image gallery (from ~/Downloads, in order):** firebreak-1-cover, 2-problem, 3-verdict, 4-dropoffs, 5-hazard, 6-photo, 7-telltale, 8-impact, 9-eval, 10-how-built
 **Thumbnail:** ~/Downloads/firebreak-thumbnail.png
