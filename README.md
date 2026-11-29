@@ -13,7 +13,7 @@ Firebreak tells you in seconds whether something you're about to throw away hide
 
 > Built for **Arbiter Hacks V1**, Theme Track: **Rethinking Waste**.
 
-**▶ Live:** _deploying_ · **🎬 Video:** _coming soon_
+**▶ Live:** https://firebreak-one.vercel.app · **🎬 Video:** _coming soon_
 
 ## The waste problem we target, and how we'd measure it (Theme Track)
 
