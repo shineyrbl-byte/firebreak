@@ -1,10 +1,9 @@
 // On-device photo identification: CLIP image embedding vs cached text embeddings of every knowledge-base prompt.
 // Runs in a worker so the page stays responsive. Nothing leaves the device; the model is downloaded once and cached.
 import { AutoProcessor, AutoTokenizer, CLIPTextModelWithProjection, CLIPVisionModelWithProjection, RawImage, env } from '@huggingface/transformers';
-import { ensemble, LABELS, TEXTS } from './rank.ts';
+import { ensemble, labelHash, LABELS, MODEL, TEXTS } from './rank.ts';
 
 env.allowLocalModels = false;
-const MODEL = 'Xenova/clip-vit-base-patch32';
 const post = (m: unknown) => (self as unknown as Worker).postMessage(m);
 
 let ready: Promise<{ vision: any; processor: any; text: Float32Array; dim: number }> | null = null;
@@ -27,18 +26,33 @@ const normalise = (v: Float32Array, dim: number) => {
   return v;
 };
 
+/** Label embeddings precomputed at build time (scripts/embed-labels.mjs): ~200 KB instead of a 60 MB text model. */
+async function loadShipped(): Promise<{ text: Float32Array; dim: number } | null> {
+  try {
+    const meta = await (await fetch('/labels.json')).json();
+    if (meta.hash !== labelHash() || meta.n !== LABELS.length) return null;
+    const buf = await (await fetch('/labels.bin')).arrayBuffer();
+    return { text: new Float32Array(buf), dim: meta.dim };
+  } catch { return null; }
+}
+
 function load() {
   ready ??= (async () => {
     const progress_callback = tracker();
-    const [tokenizer, textModel, processor, vision] = await Promise.all([
-      AutoTokenizer.from_pretrained(MODEL, { progress_callback }),
-      CLIPTextModelWithProjection.from_pretrained(MODEL, { dtype: 'q8', progress_callback }),
+    const shipped = loadShipped();
+    const [processor, vision] = await Promise.all([
       AutoProcessor.from_pretrained(MODEL, { progress_callback }),
       CLIPVisionModelWithProjection.from_pretrained(MODEL, { dtype: 'q8', progress_callback }),
     ]);
+    const pre = await shipped;
+    if (pre) return { vision, processor, ...pre };
+    // Shipped label embeddings missing or stale: compute them here (slower, downloads the text model too).
     post({ type: 'status', text: 'Preparing labels…' });
-    const inputs = tokenizer(TEXTS, { padding: true, truncation: true });
-    const { text_embeds } = await textModel(inputs);
+    const [tokenizer, textModel] = await Promise.all([
+      AutoTokenizer.from_pretrained(MODEL, { progress_callback }),
+      CLIPTextModelWithProjection.from_pretrained(MODEL, { dtype: 'q8', progress_callback }),
+    ]);
+    const { text_embeds } = await textModel(tokenizer(TEXTS, { padding: true, truncation: true }));
     const dim = text_embeds.dims[1];
     return { vision, processor, text: ensemble(normalise(Float32Array.from(text_embeds.data), dim), dim), dim };
   })();

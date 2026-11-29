@@ -1,0 +1,8 @@
+{
+ "model": "Xenova/clip-vit-base-patch32",
+ "dtype": "q8",
+ "hash": "b1b01281",
+ "n": 101,
+ "dim": 512,
+ "templates": 3
+}

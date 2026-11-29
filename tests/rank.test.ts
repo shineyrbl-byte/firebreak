@@ -28,3 +28,12 @@ test('ensemble averages template embeddings per label and re-normalises', async 
   assert.ok(Math.abs(e[0] - Math.SQRT1_2) < 1e-6 && Math.abs(e[1] - Math.SQRT1_2) < 1e-6);
   assert.deepEqual([...e.slice(2)], [1, 0]);
 });
+
+test('shipped label embeddings match the current prompts (rerun scripts/embed-labels.mjs if this fails)', async () => {
+  const { readFileSync, statSync } = await import('node:fs');
+  const { labelHash, LABELS } = await import('../src/rank.ts');
+  const meta = JSON.parse(readFileSync('public/labels.json', 'utf8'));
+  assert.equal(meta.hash, labelHash());
+  assert.equal(meta.n, LABELS.length);
+  assert.equal(statSync('public/labels.bin').size, LABELS.length * meta.dim * 4);
+});

@@ -53,3 +53,11 @@ export function confidence(top: Ranked[]): 'high' | 'medium' | 'low' {
   if (top[0].p >= 0.3) return 'medium';
   return 'low';
 }
+
+export const MODEL = 'Xenova/clip-vit-base-patch32';
+/** FNV-1a hash of model + every prompt text: tells the app whether the shipped embeddings are current. */
+export function labelHash(texts: string[] = TEXTS, model = MODEL): string {
+  let h = 0x811c9dc5;
+  for (const ch of model + '\n' + texts.join('\n')) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
