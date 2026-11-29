@@ -22,9 +22,10 @@ export function guess(a: Answers): Guess {
     reasons.push('Wireless gadgets without a visible battery door are usually rechargeable lithium.');
     return { likelihood: 0.9, chem: 'li-ion', risk: 3, route: 'weee', reasons };
   }
-  const signs = [a.lights && 'it lights up', a.sound && 'it makes sound', a.moves && 'it moves or vibrates'].filter(Boolean) as string[];
+  const signs = [a.lights && 'lights up', a.sound && 'makes sound', a.moves && 'moves or vibrates'].filter(Boolean) as string[];
   if (signs.length && !a.mainsOnly) {
-    reasons.push(`${signs.join(', ').replace(/^./, (c) => c.toUpperCase())} without being plugged in: it needs a battery.`);
+    const list = signs.length > 1 ? `${signs.slice(0, -1).join(', ')} and ${signs.at(-1)}` : signs[0];
+    reasons.push(`It ${list} without being plugged in, so it needs a battery.`);
     reasons.push('With no charging port, it is likely a coin cell (flat items, cards, candles) or AA/AAA cells (toys, remotes).');
     return { likelihood: 0.9, chem: 'coin-or-aa', risk: 2, route: 'weee', reasons };
   }

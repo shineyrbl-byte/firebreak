@@ -47,4 +47,5 @@ test('tell-tales: charging → lithium; lights without plug → coin/AA; mains o
   assert.equal(guess({ lights: true, sound: true }).chem, 'coin-or-aa');
   assert.equal(guess({ mainsOnly: true, lights: true }).chem, 'none');
   assert.ok(guess({}).likelihood < 0.5);
+  assert.equal(guess({ lights: true, sound: true }).reasons[0], 'It lights up and makes sound without being plugged in, so it needs a battery.');
 });
