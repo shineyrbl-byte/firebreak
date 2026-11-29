@@ -1,0 +1,84 @@
+// Nearest drop-off points from OpenStreetMap (Overpass API, free, no key) filtered by what the item needs.
+import type { Route } from './kb.ts';
+
+export interface Point {
+  id: string; name: string; lat: number; lon: number; km: number;
+  centre: boolean; batteries: boolean; electricals: boolean; operator?: string; hours?: string;
+}
+
+const OVERPASS = 'https://overpass-api.de/api/interpreter';
+const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+
+export function buildQuery(lat: number, lon: number, radiusM: number): string {
+  const a = `(around:${Math.round(radiusM)},${lat.toFixed(5)},${lon.toFixed(5)})`;
+  return `[out:json][timeout:20];
+(
+  nwr["amenity"="recycling"]["recycling:batteries"="yes"]${a};
+  nwr["amenity"="recycling"]["recycling:small_appliances"="yes"]${a};
+  nwr["amenity"="recycling"]["recycling:electrical_items"="yes"]${a};
+  nwr["amenity"="recycling"]["recycling:mobile_phones"="yes"]${a};
+  nwr["amenity"="recycling"]["recycling_type"="centre"]${a};
+);
+out center tags 60;`;
+}
+
+export function km(aLat: number, aLon: number, bLat: number, bLon: number): number {
+  const R = 6371, r = Math.PI / 180;
+  const dLat = (bLat - aLat) * r, dLon = (bLon - aLon) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * r) * Math.cos(bLat * r) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+type El = { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
+
+export function parse(json: { elements?: El[] }, lat: number, lon: number): Point[] {
+  const out: Point[] = [];
+  const seen = new Set<string>();
+  for (const e of json.elements ?? []) {
+    const p = e.center ?? (e.lat != null && e.lon != null ? { lat: e.lat, lon: e.lon } : null);
+    if (!p) continue;
+    const t = e.tags ?? {};
+    const key = `${e.type}/${e.id}`;
+    if (seen.has(key)) continue; seen.add(key);
+    const centre = t.recycling_type === 'centre';
+    const yes = (k: string) => t[k] === 'yes';
+    out.push({
+      id: key, lat: p.lat, lon: p.lon, km: km(lat, lon, p.lat, p.lon), centre,
+      name: t.name || (centre ? 'Recycling centre' : t.operator ? `${t.operator} collection point` : 'Recycling point'),
+      batteries: yes('recycling:batteries') || yes('recycling:car_batteries'),
+      electricals: yes('recycling:small_appliances') || yes('recycling:electrical_items') || yes('recycling:mobile_phones'),
+      operator: t.operator, hours: t.opening_hours,
+    });
+  }
+  return out.sort((a, b) => a.km - b.km);
+}
+
+/** Which points can take this item. Recycling centres (HWRCs) take everything except where tags say otherwise. */
+export function suits(p: Point, route: Route): boolean {
+  switch (route) {
+    case 'battery': return p.batteries || p.centre;
+    case 'weee': return p.electricals || p.centre;
+    case 'vape': return p.batteries || p.electricals || p.centre;
+    case 'large-li': case 'hazardous': return p.centre;
+  }
+}
+
+export async function nearby(lat: number, lon: number, route: Route, signal?: AbortSignal): Promise<{ points: Point[]; radiusKm: number }> {
+  for (const r of [3000, 10000, 25000]) {
+    const res = await fetch(OVERPASS, { method: 'POST', body: new URLSearchParams({ data: buildQuery(lat, lon, r) }), signal });
+    if (!res.ok) throw new Error(`OpenStreetMap search failed (${res.status}). Try again in a minute.`);
+    const pts = parse(await res.json(), lat, lon).filter((p) => suits(p, route));
+    if (pts.length >= 3 || r === 25000) return { points: pts.slice(0, 8), radiusKm: r / 1000 };
+  }
+  return { points: [], radiusKm: 25 };
+}
+
+export async function geocode(q: string, signal?: AbortSignal): Promise<{ lat: number; lon: number; label: string } | null> {
+  const res = await fetch(`${NOMINATIM}?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`, { headers: { 'accept-language': 'en' }, signal });
+  if (!res.ok) return null;
+  const d = (await res.json()) as { lat: string; lon: string; display_name: string }[];
+  return d[0] ? { lat: Number(d[0].lat), lon: Number(d[0].lon), label: d[0].display_name.split(',').slice(0, 2).join(',') } : null;
+}
+
+export const mapLink = (p: Point) => `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=18/${p.lat}/${p.lon}`;
+export const directionsLink = (p: Point) => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
