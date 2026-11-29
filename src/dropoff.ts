@@ -6,7 +6,8 @@ export interface Point {
   centre: boolean; batteries: boolean; electricals: boolean; operator?: string; hours?: string;
 }
 
-const OVERPASS = 'https://overpass-api.de/api/interpreter';
+// Public Overpass instances are free community servers that are often busy: try mirrors in turn.
+export const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 
 export function buildQuery(lat: number, lon: number, radiusM: number): string {
@@ -63,11 +64,22 @@ export function suits(p: Point, route: Route): boolean {
   }
 }
 
-export async function nearby(lat: number, lon: number, route: Route, signal?: AbortSignal): Promise<{ points: Point[]; radiusKm: number }> {
+/** POST a query to the first Overpass mirror that answers within 15 s with JSON. */
+export async function overpass(query: string, fetchFn: typeof fetch = fetch): Promise<{ elements?: unknown[] }> {
+  const errors: string[] = [];
+  for (const url of OVERPASS) {
+    try {
+      const res = await fetchFn(url, { method: 'POST', body: new URLSearchParams({ data: query }), signal: AbortSignal.timeout(15_000) });
+      if (res.ok) return await res.json();
+      errors.push(`${new URL(url).host}: ${res.status}`);
+    } catch (e) { errors.push(`${new URL(url).host}: ${e instanceof Error ? e.name : 'error'}`); }
+  }
+  throw new Error(`OpenStreetMap servers are busy (${errors.join(', ')}). Try again in a minute.`);
+}
+
+export async function nearby(lat: number, lon: number, route: Route, fetchFn: typeof fetch = fetch): Promise<{ points: Point[]; radiusKm: number }> {
   for (const r of [3000, 10000, 25000]) {
-    const res = await fetch(OVERPASS, { method: 'POST', body: new URLSearchParams({ data: buildQuery(lat, lon, r) }), signal });
-    if (!res.ok) throw new Error(`OpenStreetMap search failed (${res.status}). Try again in a minute.`);
-    const pts = parse(await res.json(), lat, lon).filter((p) => suits(p, route));
+    const pts = parse(await overpass(buildQuery(lat, lon, r), fetchFn) as { elements?: El[] }, lat, lon).filter((p) => suits(p, route));
     if (pts.length >= 3 || r === 25000) return { points: pts.slice(0, 8), radiusKm: r / 1000 };
   }
   return { points: [], radiusKm: 25 };

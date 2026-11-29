@@ -35,3 +35,19 @@ test('route filtering: big packs only go to recycling centres', () => {
   assert.ok(suits(centre, 'large-li') && !suits(battery, 'large-li') && !suits(small, 'hazardous'));
   assert.ok(suits(battery, 'vape') && suits(small, 'vape'));
 });
+
+test('falls through busy Overpass mirrors to one that answers', async () => {
+  const { overpass, OVERPASS } = await import('../src/dropoff.ts');
+  const calls: string[] = [];
+  const fake = (async (url: string) => {
+    calls.push(url);
+    if (url === OVERPASS[0]) return new Response('busy', { status: 406 });
+    if (url === OVERPASS[1]) throw Object.assign(new Error('t'), { name: 'TimeoutError' });
+    return new Response(JSON.stringify({ elements: [1] }), { status: 200 });
+  }) as unknown as typeof fetch;
+  const d = await overpass('q', fake);
+  assert.deepEqual(d.elements, [1]);
+  assert.equal(calls.length, 3);
+  const dead = (async () => new Response('x', { status: 504 })) as unknown as typeof fetch;
+  await assert.rejects(overpass('q', dead), /busy/);
+});
