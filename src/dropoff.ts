@@ -20,7 +20,7 @@ export function buildQuery(lat: number, lon: number, radiusM: number): string {
   nwr["amenity"="recycling"]["recycling:mobile_phones"="yes"]${a};
   nwr["amenity"="recycling"]["recycling_type"="centre"]${a};
 );
-out center tags 60;`;
+out center tags 100;`;
 }
 
 export function km(aLat: number, aLon: number, bLat: number, bLon: number): number {
@@ -64,13 +64,17 @@ export function suits(p: Point, route: Route): boolean {
   }
 }
 
-/** POST a query to the first Overpass mirror that answers within 15 s with JSON. */
+/** POST a query to the first Overpass mirror that answers within 12 s with JSON. */
+let lastGood = 0; // remember which mirror answered, and try it first next time
+
 export async function overpass(query: string, fetchFn: typeof fetch = fetch): Promise<{ elements?: unknown[] }> {
   const errors: string[] = [];
-  for (const url of OVERPASS) {
+  const order = [lastGood, ...OVERPASS.keys()].filter((v, i, a) => a.indexOf(v) === i);
+  for (const i of order) {
+    const url = OVERPASS[i];
     try {
-      const res = await fetchFn(url, { method: 'POST', body: new URLSearchParams({ data: query }), signal: AbortSignal.timeout(15_000) });
-      if (res.ok) return await res.json();
+      const res = await fetchFn(url, { method: 'POST', body: new URLSearchParams({ data: query }), signal: AbortSignal.timeout(12_000) });
+      if (res.ok) { const j = await res.json(); lastGood = i; return j; }
       errors.push(`${new URL(url).host}: ${res.status}`);
     } catch (e) { errors.push(`${new URL(url).host}: ${e instanceof Error ? e.name : 'error'}`); }
   }
@@ -78,7 +82,7 @@ export async function overpass(query: string, fetchFn: typeof fetch = fetch): Pr
 }
 
 export async function nearby(lat: number, lon: number, route: Route, fetchFn: typeof fetch = fetch): Promise<{ points: Point[]; radiusKm: number }> {
-  for (const r of [3000, 10000, 25000]) {
+  for (const r of [10000, 25000]) {
     const pts = parse(await overpass(buildQuery(lat, lon, r), fetchFn) as { elements?: El[] }, lat, lon).filter((p) => suits(p, route));
     if (pts.length >= 3 || r === 25000) return { points: pts.slice(0, 8), radiusKm: r / 1000 };
   }

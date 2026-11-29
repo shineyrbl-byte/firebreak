@@ -48,6 +48,9 @@ test('falls through busy Overpass mirrors to one that answers', async () => {
   const d = await overpass('q', fake);
   assert.deepEqual(d.elements, [1]);
   assert.equal(calls.length, 3);
+  calls.length = 0;
+  await overpass('q', fake);
+  assert.deepEqual(calls, [OVERPASS[2]], 'the mirror that answered is tried first next time');
   const dead = (async () => new Response('x', { status: 504 })) as unknown as typeof fetch;
   await assert.rejects(overpass('q', dead), /busy/);
 });
