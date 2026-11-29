@@ -4,6 +4,9 @@ import { AutoProcessor, AutoTokenizer, CLIPTextModelWithProjection, CLIPVisionMo
 import { ensemble, labelHash, LABELS, MODEL, TEXTS } from './rank.ts';
 
 env.allowLocalModels = false;
+// Optional self-hosted model files (used for offline demos / recording); production loads from Hugging Face.
+const MODEL_HOST = import.meta.env.VITE_MODEL_HOST as string | undefined;
+if (MODEL_HOST) { env.remoteHost = MODEL_HOST; env.remotePathTemplate = '{model}/'; }
 const post = (m: unknown) => (self as unknown as Worker).postMessage(m);
 
 let ready: Promise<{ vision: any; processor: any; text: Float32Array; dim: number }> | null = null;

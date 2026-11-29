@@ -13,3 +13,6 @@ video/*.mp4
 video/marks.json
 video/state.json
 eval/images
+public/models
+video/thumbnail.png
+video/*.srt

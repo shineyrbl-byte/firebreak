@@ -1,0 +1,11 @@
+This is Firebreak. It finds the hidden battery in the things you throw away, before it reaches the bin lorry.
+Vapes, singing cards, earbuds, light-up trainers: they all hide lithium batteries. Crushed in a bin lorry or at a recycling plant, they catch fire. The UK sees over twelve hundred battery fires a year in bin lorries and waste sites, and still throws away about six million vapes every week.
+Type what you are throwing away. A singing birthday card hides lithium coin cells. Firebreak shows the fire risk, the battery type, the mistake most people make, and every prep step, each with the reason why: tape the terminals, keep coin cells away from children, and keep it out of the bin.
+Then, where it goes. Firebreak searches OpenStreetMap for the nearest battery and electricals drop-off points, filtered to what this item needs. Free, and no account.
+Damaged batteries get their own instructions. A swollen lithium battery is hazardous: stop charging it, put it outside in a tub of sand, and call your recycling centre before taking it in.
+Don't know what it is? Snap a photo. An AI model running on your phone suggests what it might be, and you confirm. These are disposable vapes: high fire risk. Never bin them. Take them back to any shop that sells vapes.
+Not sure what it is? Answer a few tell-tale questions. A light-up dog collar that charges almost certainly hides a lithium-ion battery, and Firebreak tells you why.
+Every item you keep out of the bin is logged: how many, how many were high-risk lithium, and how much stored energy never reached a bin lorry.
+We measured the photo model on real photos it had never seen. Eighty-nine percent right first time, ninety-four percent in the top three, and not one high-risk battery called safe.
+Firebreak runs in the browser, with no backend and no keys, and your photo never leaves your device. In a pilot with a council, we would measure drop-off volumes and bin lorry fire reports, to see if it works.
+Firebreak. Check it before you bin it.
