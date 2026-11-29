@@ -1,20 +1,79 @@
 {
-  "_note": "Human review of the Wikimedia Commons search results (contact sheet). 'exclude' = off-topic or ambiguous photo; 'label' = corrected ground truth; 'accept' = other ids that give the same advice and count as correct.",
-  "exclude": {
-    "power-bank-1.jpg": "unclear object", "power-bank-2.jpg": "street scene", "phone-2.jpg": "infographic map",
-    "remote-1.jpg": "pile of circuit boards", "ebike-battery-1.jpg": "microcar", "drone-3.jpg": "diagram",
-    "car-key-2.jpg": "plain mechanical keys, no fob", "smoke-alarm-1.jpg": "unidentifiable object on ground", "smoke-alarm-3.jpg": "bare circuit board",
-    "handheld-fan-1.jpg": "paper decorative fan", "handheld-fan-3.jpg": "non-electric hand fan", "tablet-2.jpg": "food photo, tablet incidental",
-    "hair-dryer-1.jpg": "heat gun", "hair-dryer-2.jpg": "bag", "hair-dryer-3.jpg": "salon hood dryer",
-    "led-candle-1.jpg": "paper lantern", "led-candle-2.jpg": "person speaking", "led-candle-3.jpg": "possibly a real flame",
-    "solar-garden-light-3.jpg": "near-duplicate of -2", "light-up-shoes-2.jpg": "shop interior", "light-up-shoes-3.jpg": "ordinary trainers",
-    "musical-card-2.jpg": "near-duplicate of -1", "musical-card-3.jpg": "drawing", "other_packaging-1.jpg": "skateboarder"
-  },
-  "label": {
-    "vape-disposable-1.jpg": "vape-pod", "vape-disposable-2.jpg": "vape-pod", "vape-disposable-3.jpg": "vape-pod", "earbuds-3.jpg": "headphones"
-  },
-  "accept": {
-    "vape-pod": ["vape-disposable"], "vape-disposable": ["vape-pod"], "headphones": ["earbuds"], "earbuds": ["headphones"],
-    "smartwatch": ["watch"], "power-bank": ["phone"], "ebike-battery": ["hoverboard"], "tablet": ["laptop"], "musical-card": ["light-up-card"]
-  }
+ "_note": "Human review of the Wikimedia Commons search results (contact sheet). 'exclude' = off-topic or ambiguous photo; 'label' = corrected ground truth; 'accept' = other ids that give the same advice and count as correct.",
+ "exclude": {
+  "power-bank-1.jpg": "unclear object",
+  "power-bank-2.jpg": "street scene",
+  "phone-2.jpg": "infographic map",
+  "remote-1.jpg": "pile of circuit boards",
+  "ebike-battery-1.jpg": "microcar",
+  "drone-3.jpg": "diagram",
+  "car-key-2.jpg": "plain mechanical keys, no fob",
+  "smoke-alarm-1.jpg": "unidentifiable object on ground",
+  "smoke-alarm-3.jpg": "bare circuit board",
+  "handheld-fan-1.jpg": "paper decorative fan",
+  "handheld-fan-3.jpg": "non-electric hand fan",
+  "tablet-2.jpg": "food photo, tablet incidental",
+  "hair-dryer-1.jpg": "heat gun",
+  "hair-dryer-2.jpg": "bag",
+  "hair-dryer-3.jpg": "salon hood dryer",
+  "led-candle-1.jpg": "paper lantern",
+  "led-candle-2.jpg": "person speaking",
+  "led-candle-3.jpg": "possibly a real flame",
+  "solar-garden-light-3.jpg": "near-duplicate of -2",
+  "light-up-shoes-2.jpg": "shop interior",
+  "light-up-shoes-3.jpg": "ordinary trainers",
+  "musical-card-2.jpg": "near-duplicate of -1",
+  "musical-card-3.jpg": "drawing",
+  "other_packaging-1.jpg": "skateboarder",
+  "h-earbuds-2.jpg": "diagram",
+  "h-phone-2.jpg": "cell tower",
+  "h-laptop-2.jpg": "ambiguous old organiser",
+  "h-bluetooth-speaker-1.jpg": "mains home speaker, ambiguous",
+  "h-loose-9v-1.jpg": "6V lantern battery dominates",
+  "h-car-key-2.jpg": "table of text",
+  "h-smoke-alarm-1.jpg": "ambiguous wall sensor",
+  "h-handheld-fan-1.jpg": "box fan, not handheld",
+  "h-power-tool-battery-1.jpg": "jackhammer illustration",
+  "h-power-tool-battery-2.jpg": "drilling rig",
+  "h-light-up-shoes-1.jpg": "boot with clip-on lamp, ambiguous",
+  "h-musical-card-1.jpg": "vintage card, no sound module",
+  "h-musical-card-2.jpg": "vintage card, no sound module"
+ },
+ "label": {
+  "vape-disposable-1.jpg": "vape-pod",
+  "vape-disposable-2.jpg": "vape-pod",
+  "vape-disposable-3.jpg": "vape-pod",
+  "earbuds-3.jpg": "headphones",
+  "h-vape-disposable-1.jpg": "vape-pod",
+  "h-earbuds-1.jpg": "headphones"
+ },
+ "accept": {
+  "vape-pod": [
+   "vape-disposable"
+  ],
+  "vape-disposable": [
+   "vape-pod"
+  ],
+  "headphones": [
+   "earbuds"
+  ],
+  "earbuds": [
+   "headphones"
+  ],
+  "smartwatch": [
+   "watch"
+  ],
+  "power-bank": [
+   "phone"
+  ],
+  "ebike-battery": [
+   "hoverboard"
+  ],
+  "tablet": [
+   "laptop"
+  ],
+  "musical-card": [
+   "light-up-card"
+  ]
+ }
 }

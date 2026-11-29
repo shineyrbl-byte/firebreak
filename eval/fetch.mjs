@@ -13,12 +13,29 @@ const TARGETS = {
   'light-up-shoes': ['light-up shoes'], 'musical-card': ['musical greeting card'],
   'other:bottle': ['plastic bottle'], 'other:packaging': ['cardboard box'],
 };
-const PER = 3;
+// HELDOUT=1: a second, independent set from different search terms, never used for tuning.
+const HELD = process.env.HELDOUT === '1';
+const HELD_Q = {
+  'vape-disposable': ['vape pen', 'e-cigarette'], 'earbuds': ['true wireless earphones', 'earbuds charging case'], 'electric-toothbrush': ['sonic toothbrush', 'oral-b electric'],
+  'power-bank': ['portable battery charger', 'powerbank'], 'phone': ['mobile phone', 'android phone'], 'laptop': ['notebook computer', 'macbook'],
+  'game-controller': ['gamepad', 'playstation controller'], 'bluetooth-speaker': ['portable speaker', 'wireless speaker'], 'smartwatch': ['apple watch', 'fitness tracker'],
+  'remote': ['remote control', 'infrared remote'], 'loose-aa': ['alkaline battery AA', 'AA cell'], 'coin-cell': ['button cell', 'lithium coin battery'],
+  'loose-9v': ['PP3 battery', '9V battery'], 'ebike-battery': ['electric bicycle', 'kick scooter electric'], 'drone': ['DJI drone', 'drone flying'],
+  'shaver': ['electric razor', 'hair clipper'], 'headphones': ['headphones', 'headset'], 'car-key': ['remote key', 'keyless entry fob'],
+  'smoke-alarm': ['smoke alarm', 'fire alarm ceiling'], 'handheld-fan': ['portable fan', 'usb fan'], 'camera': ['compact camera', 'action camera'],
+  'tablet': ['ipad', 'android tablet'], 'hair-dryer': ['hairdryer', 'blow dryer'], 'power-tool-battery': ['power drill', 'drill driver'],
+  'led-candle': ['flameless candle', 'electric candle'], 'solar-garden-light': ['solar lamp garden', 'solar powered light'],
+  'light-up-shoes': ['LED shoes', 'light up sneakers'], 'musical-card': ['sound greeting card', 'greeting card music chip'],
+  'other:bottle': ['glass bottle', 'water bottle'], 'other:packaging': ['corrugated box', 'shipping box'],
+};
+const PER = HELD ? 2 : 3;
+const MANIFEST = HELD ? 'eval/heldout.json' : 'eval/manifest.json';
 mkdirSync('eval/images', { recursive: true });
-const manifest = existsSync('eval/manifest.json') ? JSON.parse(readFileSync('eval/manifest.json', 'utf8')) : [];
+const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : [];
 const have = new Set(manifest.map((m) => m.page));
+if (HELD) for (const m of JSON.parse(readFileSync('eval/manifest.json', 'utf8'))) have.add(m.page); // never reuse a dev photo
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-for (const [id, queries] of Object.entries(TARGETS)) {
+for (const [id, queries] of Object.entries(HELD ? HELD_Q : TARGETS)) {
   let got = manifest.filter((m) => m.id === id).length;
   for (const q of queries) {
     if (got >= PER) break;
@@ -38,7 +55,7 @@ for (const [id, queries] of Object.entries(TARGETS)) {
       const ii = p.imageinfo?.[0]; const md = ii?.extmetadata ?? {};
       const lic = md.LicenseShortName?.value ?? '';
       if (!ii?.thumburl || !/jpeg|png/.test(ii.mime) || !/CC|Public domain|PD/i.test(lic) || have.has(p.title)) continue;
-      const file = `${id.replace(':', '_')}-${got + 1}.jpg`;
+      const file = `${HELD ? 'h-' : ''}${id.replace(':', '_')}-${got + 1}.jpg`;
       const img = await fetch(ii.thumburl, { headers: { 'user-agent': UA } });
       if (!img.ok) continue;
       writeFileSync(`eval/images/${file}`, Buffer.from(await img.arrayBuffer()));
@@ -48,6 +65,6 @@ for (const [id, queries] of Object.entries(TARGETS)) {
     }
   }
   console.log(id, got);
-  writeFileSync('eval/manifest.json', JSON.stringify(manifest, null, 1));
+  writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1));
 }
-writeFileSync('eval/manifest.json', JSON.stringify(manifest, null, 1));
+writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1));

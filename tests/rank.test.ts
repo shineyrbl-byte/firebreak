@@ -5,7 +5,7 @@ import { confidence, LABELS, rank } from '../src/rank.ts';
 test('labels cover every item and the non-battery classes', () => {
   assert.ok(LABELS.some((l) => l.id === 'vape-disposable'));
   assert.ok(LABELS.some((l) => l.id.startsWith('other:')));
-  assert.ok(LABELS.every((l) => l.prompt.startsWith('a photo of ')));
+  assert.ok(LABELS.every((l) => !l.prompt.startsWith('a photo of')));
 });
 
 test('rank max-pools prompts per item and softmaxes', () => {
@@ -20,4 +20,11 @@ test('confidence wording thresholds', () => {
   assert.equal(confidence([{ id: 'a', p: 0.8 }, { id: 'b', p: 0.1 }]), 'high');
   assert.equal(confidence([{ id: 'a', p: 0.45 }, { id: 'b', p: 0.4 }]), 'medium');
   assert.equal(confidence([{ id: 'a', p: 0.2 }]), 'low');
+});
+
+test('ensemble averages template embeddings per label and re-normalises', async () => {
+  const { ensemble } = await import('../src/rank.ts');
+  const e = ensemble(Float32Array.from([1, 0, 0, 1, /* label 2 */ 1, 0, 1, 0]), 2, 2);
+  assert.ok(Math.abs(e[0] - Math.SQRT1_2) < 1e-6 && Math.abs(e[1] - Math.SQRT1_2) < 1e-6);
+  assert.deepEqual([...e.slice(2)], [1, 0]);
 });

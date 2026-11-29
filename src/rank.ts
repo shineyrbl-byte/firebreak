@@ -12,10 +12,25 @@ export const OTHERS: { id: string; name: string; prompts: string[] }[] = [
 ];
 
 export interface Label { prompt: string; id: string }
+/** One label per base prompt; its text embedding is the average over TEMPLATES (standard CLIP prompt ensembling). */
 export const LABELS: Label[] = [
-  ...ITEMS.flatMap((it) => it.prompts.map((p) => ({ prompt: `a photo of ${p}`, id: it.id }))),
-  ...OTHERS.flatMap((o) => o.prompts.map((p) => ({ prompt: `a photo of ${p}`, id: o.id }))),
+  ...ITEMS.flatMap((it) => it.prompts.map((p) => ({ prompt: p, id: it.id }))),
+  ...OTHERS.flatMap((o) => o.prompts.map((p) => ({ prompt: p, id: o.id }))),
 ];
+export const TEMPLATES = ['a photo of {}.', 'a close-up photo of {}.', 'a product photo of {}.'];
+/** Every (template × label) string, label-major: text i*T + t belongs to LABELS[i]. */
+export const TEXTS = LABELS.flatMap((l) => TEMPLATES.map((t) => t.replace('{}', l.prompt)));
+
+/** Average the template embeddings for each label and re-normalise. emb: (LABELS×TEMPLATES) × dim. */
+export function ensemble(emb: Float32Array, dim: number, nT = TEMPLATES.length): Float32Array {
+  const n = emb.length / dim / nT, out = new Float32Array(n * dim);
+  for (let i = 0; i < n; i++) {
+    for (let t = 0; t < nT; t++) for (let j = 0; j < dim; j++) out[i * dim + j] += emb[(i * nT + t) * dim + j];
+    let norm = 0; for (let j = 0; j < dim; j++) norm += out[i * dim + j] ** 2;
+    norm = Math.sqrt(norm) || 1; for (let j = 0; j < dim; j++) out[i * dim + j] /= norm;
+  }
+  return out;
+}
 
 export interface Ranked { id: string; p: number }
 

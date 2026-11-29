@@ -1,7 +1,7 @@
 // On-device photo identification: CLIP image embedding vs cached text embeddings of every knowledge-base prompt.
 // Runs in a worker so the page stays responsive. Nothing leaves the device; the model is downloaded once and cached.
 import { AutoProcessor, AutoTokenizer, CLIPTextModelWithProjection, CLIPVisionModelWithProjection, RawImage, env } from '@huggingface/transformers';
-import { LABELS } from './rank.ts';
+import { ensemble, LABELS, TEXTS } from './rank.ts';
 
 env.allowLocalModels = false;
 const MODEL = 'Xenova/clip-vit-base-patch32';
@@ -37,10 +37,10 @@ function load() {
       CLIPVisionModelWithProjection.from_pretrained(MODEL, { dtype: 'q8', progress_callback }),
     ]);
     post({ type: 'status', text: 'Preparing labels…' });
-    const inputs = tokenizer(LABELS.map((l) => l.prompt), { padding: true, truncation: true });
+    const inputs = tokenizer(TEXTS, { padding: true, truncation: true });
     const { text_embeds } = await textModel(inputs);
     const dim = text_embeds.dims[1];
-    return { vision, processor, text: normalise(Float32Array.from(text_embeds.data), dim), dim };
+    return { vision, processor, text: ensemble(normalise(Float32Array.from(text_embeds.data), dim), dim), dim };
   })();
   ready.catch(() => { ready = null; });
   return ready;

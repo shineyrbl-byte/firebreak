@@ -3,11 +3,11 @@
 // (a high-risk lithium item whose top-1 guess is low/no risk).
 import { AutoProcessor, AutoTokenizer, CLIPTextModelWithProjection, CLIPVisionModelWithProjection, RawImage } from '@huggingface/transformers';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { LABELS, rank } from '../src/rank.ts';
+import { ensemble, LABELS, rank, TEXTS } from '../src/rank.ts';
 import { byId } from '../src/kb.ts';
 
 const MODEL = 'Xenova/clip-vit-base-patch32';
-const manifest = JSON.parse(readFileSync('eval/manifest.json', 'utf8'));
+const manifest = JSON.parse(readFileSync(process.env.MANIFEST || 'eval/manifest.json', 'utf8'));
 const review = JSON.parse(readFileSync('eval/review.json', 'utf8'));
 const cases = manifest.filter((m) => !review.exclude[m.file]).map((m) => ({ ...m, truth: review.label[m.file] ?? m.id }));
 
@@ -17,9 +17,9 @@ const [tok, textModel, proc, vision] = await Promise.all([
   AutoTokenizer.from_pretrained(MODEL), CLIPTextModelWithProjection.from_pretrained(MODEL, { dtype: 'q8' }),
   AutoProcessor.from_pretrained(MODEL), CLIPVisionModelWithProjection.from_pretrained(MODEL, { dtype: 'q8' }),
 ]);
-const { text_embeds } = await textModel(tok(LABELS.map((l) => l.prompt), { padding: true, truncation: true }));
+const { text_embeds } = await textModel(tok(TEXTS, { padding: true, truncation: true }));
 const dim = text_embeds.dims[1];
-const T = norm(Float32Array.from(text_embeds.data), dim);
+const T = ensemble(norm(Float32Array.from(text_embeds.data), dim), dim);
 console.log(`model ready in ${((Date.now() - t0) / 1000).toFixed(1)} s, ${LABELS.length} prompts, ${cases.length} photos`);
 
 const risk = (id) => (id.startsWith('other:') ? 0 : byId.get(id)?.risk ?? 0);
@@ -45,4 +45,5 @@ const res = { model: MODEL, dtype: 'q8', photos: n, classes: new Set(cases.map((
   dangerousMisses: `${danger}/${nDanger}`, msPerPhotoNode: Math.round(ms / n), date: new Date().toISOString().slice(0, 10) };
 console.log(res);
 rows.filter((r) => !r.top1).forEach((r) => console.log('MISS', r.file, '→', r.top.join(', ')));
-writeFileSync('eval/results.json', JSON.stringify({ summary: res, rows }, null, 1));
+const OUT = process.env.OUT || 'eval/results.json';
+writeFileSync(OUT, JSON.stringify({ summary: res, rows }, null, 1));

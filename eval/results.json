@@ -4,10 +4,10 @@
   "dtype": "q8",
   "photos": 66,
   "classes": 28,
-  "top1": 0.621,
-  "top3": 0.864,
+  "top1": 0.848,
+  "top3": 0.97,
   "batteryFlag": 0.985,
-  "dangerousMisses": "6/34",
+  "dangerousMisses": "1/34",
   "msPerPhotoNode": 36,
   "date": "2026-11-29"
  },
@@ -16,20 +16,20 @@
    "file": "vape-disposable-1.jpg",
    "truth": "vape-pod",
    "top": [
-    "glucose-sensor 29%",
-    "vape-pod 27%",
-    "thermometer 24%"
+    "vape-pod 74%",
+    "vape-disposable 8%",
+    "thermometer 6%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "vape-disposable-2.jpg",
    "truth": "vape-pod",
    "top": [
-    "loose-li-ion 81%",
-    "coin-cell 7%",
-    "vape-pod 4%"
+    "loose-li-ion 52%",
+    "vape-pod 36%",
+    "coin-cell 3%"
    ],
    "top1": false,
    "top3": true
@@ -38,20 +38,20 @@
    "file": "vape-disposable-3.jpg",
    "truth": "vape-pod",
    "top": [
-    "thermometer 73%",
-    "vape-pod 8%",
-    "glucose-sensor 6%"
+    "vape-pod 85%",
+    "electric-lighter 5%",
+    "vape-disposable 2%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "earbuds-1.jpg",
    "truth": "earbuds",
    "top": [
-    "earbuds 62%",
-    "headphones 12%",
-    "hearing-aid 9%"
+    "earbuds 39%",
+    "headphones 35%",
+    "charger-cable 8%"
    ],
    "top1": true,
    "top3": true
@@ -60,9 +60,9 @@
    "file": "earbuds-2.jpg",
    "truth": "earbuds",
    "top": [
-    "earbuds 76%",
-    "headphones 12%",
-    "power-bank 3%"
+    "earbuds 68%",
+    "headphones 23%",
+    "fairy-lights-battery 3%"
    ],
    "top1": true,
    "top3": true
@@ -72,8 +72,8 @@
    "truth": "headphones",
    "top": [
     "headphones 98%",
-    "hearing-aid 1%",
-    "bluetooth-speaker 1%"
+    "bluetooth-speaker 1%",
+    "earbuds 0%"
    ],
    "top1": true,
    "top3": true
@@ -82,31 +82,31 @@
    "file": "electric-toothbrush-1.jpg",
    "truth": "electric-toothbrush",
    "top": [
-    "power-bank 37%",
-    "loose-li-ion 16%",
-    "electric-toothbrush 6%"
+    "electric-toothbrush 41%",
+    "power-bank 21%",
+    "charger-cable 11%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "electric-toothbrush-2.jpg",
    "truth": "electric-toothbrush",
    "top": [
-    "vape-disposable 89%",
-    "loose-li-ion 3%",
-    "thermometer 3%"
+    "vape-disposable 74%",
+    "vape-pod 22%",
+    "electric-toothbrush 2%"
    ],
    "top1": false,
-   "top3": false
+   "top3": true
   },
   {
    "file": "electric-toothbrush-3.jpg",
    "truth": "electric-toothbrush",
    "top": [
-    "electric-toothbrush 38%",
-    "thermometer 28%",
-    "robot-vacuum 14%"
+    "electric-toothbrush 89%",
+    "robot-vacuum 4%",
+    "vape-pod 2%"
    ],
    "top1": true,
    "top3": true
@@ -116,19 +116,19 @@
    "truth": "power-bank",
    "top": [
     "kitchen-scale 100%",
-    "glucose-sensor 0%",
-    "thermometer 0%"
+    "thermometer 0%",
+    "phone 0%"
    ],
    "top1": false,
-   "top3": false
+   "top3": true
   },
   {
    "file": "phone-1.jpg",
    "truth": "phone",
    "top": [
-    "phone 24%",
-    "battery-phone-case 21%",
-    "smartwatch 9%"
+    "phone 77%",
+    "battery-phone-case 11%",
+    "smartwatch 3%"
    ],
    "top1": true,
    "top3": true
@@ -137,30 +137,30 @@
    "file": "phone-3.jpg",
    "truth": "phone",
    "top": [
-    "kids-electronic-toy 65%",
-    "tablet 9%",
-    "car-key 5%"
+    "phone 56%",
+    "kids-electronic-toy 21%",
+    "tablet 7%"
    ],
-   "top1": false,
-   "top3": false
+   "top1": true,
+   "top3": true
   },
   {
    "file": "laptop-1.jpg",
    "truth": "laptop",
    "top": [
-    "tablet 55%",
-    "laptop 39%",
-    "kids-electronic-toy 4%"
+    "laptop 88%",
+    "tablet 11%",
+    "kids-electronic-toy 0%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "laptop-2.jpg",
    "truth": "laptop",
    "top": [
-    "laptop 86%",
-    "tablet 13%",
+    "laptop 89%",
+    "tablet 11%",
     "loose-li-ion 0%"
    ],
    "top1": true,
@@ -170,9 +170,9 @@
    "file": "laptop-3.jpg",
    "truth": "laptop",
    "top": [
-    "laptop 83%",
+    "laptop 87%",
     "tablet 9%",
-    "mouse-keyboard 4%"
+    "mouse-keyboard 2%"
    ],
    "top1": true,
    "top3": true
@@ -203,9 +203,9 @@
    "file": "game-controller-3.jpg",
    "truth": "game-controller",
    "top": [
-    "game-controller 62%",
-    "remote 23%",
-    "tablet 5%"
+    "game-controller 41%",
+    "remote 27%",
+    "musical-card 12%"
    ],
    "top1": true,
    "top3": true
@@ -225,9 +225,9 @@
    "file": "bluetooth-speaker-2.jpg",
    "truth": "bluetooth-speaker",
    "top": [
-    "remote 55%",
-    "bluetooth-speaker 30%",
-    "camera 5%"
+    "remote 42%",
+    "bluetooth-speaker 39%",
+    "camera 10%"
    ],
    "top1": false,
    "top3": true
@@ -236,9 +236,9 @@
    "file": "bluetooth-speaker-3.jpg",
    "truth": "bluetooth-speaker",
    "top": [
-    "power-bank 34%",
-    "bluetooth-speaker 29%",
-    "vape-pod 10%"
+    "power-bank 40%",
+    "bluetooth-speaker 25%",
+    "vape-pod 12%"
    ],
    "top1": false,
    "top3": true
@@ -248,7 +248,7 @@
    "truth": "smartwatch",
    "top": [
     "watch 71%",
-    "smartwatch 29%",
+    "smartwatch 28%",
     "smart-ring 0%"
    ],
    "top1": true,
@@ -258,9 +258,9 @@
    "file": "smartwatch-2.jpg",
    "truth": "smartwatch",
    "top": [
-    "smartwatch 97%",
+    "smartwatch 98%",
     "smart-ring 2%",
-    "glucose-sensor 1%"
+    "glucose-sensor 0%"
    ],
    "top1": true,
    "top3": true
@@ -269,9 +269,9 @@
    "file": "smartwatch-3.jpg",
    "truth": "smartwatch",
    "top": [
-    "smartwatch 49%",
-    "watch 35%",
-    "hearing-aid 7%"
+    "smartwatch 62%",
+    "watch 30%",
+    "bike-light 2%"
    ],
    "top1": true,
    "top3": true
@@ -281,7 +281,7 @@
    "truth": "remote",
    "top": [
     "remote 73%",
-    "mouse-keyboard 10%",
+    "mouse-keyboard 6%",
     "game-controller 3%"
    ],
    "top1": true,
@@ -291,9 +291,9 @@
    "file": "remote-3.jpg",
    "truth": "remote",
    "top": [
-    "remote 39%",
-    "vape-pod 29%",
-    "baby-monitor 6%"
+    "remote 41%",
+    "vape-pod 16%",
+    "electric-toothbrush 11%"
    ],
    "top1": true,
    "top3": true
@@ -302,42 +302,42 @@
    "file": "loose-aa-1.jpg",
    "truth": "loose-aa",
    "top": [
-    "coin-cell 44%",
-    "loose-9v 33%",
-    "loose-li-ion 5%"
+    "loose-aa 77%",
+    "coin-cell 7%",
+    "loose-9v 7%"
    ],
-   "top1": false,
-   "top3": false
+   "top1": true,
+   "top3": true
   },
   {
    "file": "loose-aa-2.jpg",
    "truth": "loose-aa",
    "top": [
-    "loose-9v 31%",
-    "loose-li-ion 20%",
-    "ebike-battery 18%"
+    "loose-aa 69%",
+    "loose-9v 8%",
+    "ebike-battery 7%"
    ],
-   "top1": false,
-   "top3": false
+   "top1": true,
+   "top3": true
   },
   {
    "file": "loose-aa-3.jpg",
    "truth": "loose-aa",
    "top": [
-    "coin-cell 37%",
-    "loose-aa 23%",
-    "loose-9v 12%"
+    "loose-aa 54%",
+    "coin-cell 15%",
+    "ebike-battery 9%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "coin-cell-1.jpg",
    "truth": "coin-cell",
    "top": [
-    "coin-cell 61%",
-    "glucose-sensor 22%",
-    "smart-ring 8%"
+    "coin-cell 95%",
+    "smart-ring 1%",
+    "musical-card 1%"
    ],
    "top1": true,
    "top3": true
@@ -346,19 +346,19 @@
    "file": "coin-cell-2.jpg",
    "truth": "coin-cell",
    "top": [
-    "glucose-sensor 15%",
-    "coin-cell 13%",
-    "thermometer 9%"
+    "coin-cell 54%",
+    "camera 11%",
+    "loose-aa 4%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "coin-cell-3.jpg",
    "truth": "coin-cell",
    "top": [
-    "coin-cell 94%",
-    "loose-li-ion 4%",
+    "coin-cell 93%",
+    "loose-li-ion 3%",
     "watch 1%"
    ],
    "top1": true,
@@ -368,31 +368,31 @@
    "file": "loose-9v-1.jpg",
    "truth": "loose-9v",
    "top": [
-    "electric-lighter 37%",
-    "power-bank 13%",
-    "coin-cell 8%"
+    "electric-lighter 32%",
+    "power-bank 12%",
+    "loose-9v 9%"
    ],
    "top1": false,
-   "top3": false
+   "top3": true
   },
   {
    "file": "loose-9v-2.jpg",
    "truth": "loose-9v",
    "top": [
-    "power-tool-battery 34%",
-    "loose-9v 33%",
-    "ebike-battery 17%"
+    "loose-9v 57%",
+    "power-tool-battery 15%",
+    "ebike-battery 14%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "loose-9v-3.jpg",
    "truth": "loose-9v",
    "top": [
-    "other:paper 58%",
-    "other:packaging 9%",
-    "tablet 6%"
+    "other:paper 51%",
+    "coin-cell 22%",
+    "loose-aa 6%"
    ],
    "top1": false,
    "top3": false
@@ -402,8 +402,8 @@
    "truth": "ebike-battery",
    "top": [
     "ebike-battery 48%",
-    "bike-light 29%",
-    "earbuds 4%"
+    "bike-light 19%",
+    "headphones 10%"
    ],
    "top1": true,
    "top3": true
@@ -412,9 +412,9 @@
    "file": "ebike-battery-3.jpg",
    "truth": "ebike-battery",
    "top": [
-    "ebike-battery 58%",
+    "ebike-battery 73%",
     "solar-garden-light 13%",
-    "hoverboard 10%"
+    "hoverboard 6%"
    ],
    "top1": true,
    "top3": true
@@ -423,8 +423,8 @@
    "file": "drone-1.jpg",
    "truth": "drone",
    "top": [
-    "drone 96%",
-    "camera 4%",
+    "drone 97%",
+    "camera 3%",
     "phone 0%"
    ],
    "top1": true,
@@ -434,8 +434,8 @@
    "file": "drone-2.jpg",
    "truth": "drone",
    "top": [
-    "drone 97%",
-    "camera 2%",
+    "drone 98%",
+    "camera 1%",
     "hoverboard 0%"
    ],
    "top1": true,
@@ -445,9 +445,9 @@
    "file": "shaver-1.jpg",
    "truth": "shaver",
    "top": [
-    "hoverboard 26%",
-    "robot-vacuum 19%",
-    "other:bottle 9%"
+    "hoverboard 33%",
+    "coin-cell 24%",
+    "robot-vacuum 14%"
    ],
    "top1": false,
    "top3": false
@@ -456,9 +456,9 @@
    "file": "shaver-2.jpg",
    "truth": "shaver",
    "top": [
-    "shaver 71%",
-    "vape-pod 7%",
-    "electric-lighter 3%"
+    "shaver 51%",
+    "hoverboard 7%",
+    "vape-pod 7%"
    ],
    "top1": true,
    "top3": true
@@ -467,33 +467,33 @@
    "file": "shaver-3.jpg",
    "truth": "shaver",
    "top": [
-    "cordless-straightener 59%",
-    "thermometer 22%",
-    "vape-pod 6%"
+    "cordless-straightener 68%",
+    "vape-pod 15%",
+    "shaver 7%"
    ],
    "top1": false,
-   "top3": false
+   "top3": true
   },
   {
    "file": "headphones-1.jpg",
    "truth": "headphones",
    "top": [
-    "hearing-aid 53%",
-    "headphones 46%",
-    "mouse-keyboard 1%"
+    "headphones 84%",
+    "hearing-aid 13%",
+    "mouse-keyboard 3%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "headphones-2.jpg",
    "truth": "headphones",
    "top": [
-    "hearing-aid 44%",
-    "glucose-sensor 21%",
-    "headphones 12%"
+    "headphones 75%",
+    "mouse-keyboard 10%",
+    "hearing-aid 5%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
@@ -501,8 +501,8 @@
    "truth": "headphones",
    "top": [
     "headphones 98%",
-    "hearing-aid 1%",
-    "mouse-keyboard 1%"
+    "mouse-keyboard 1%",
+    "bluetooth-speaker 0%"
    ],
    "top1": true,
    "top3": true
@@ -511,9 +511,9 @@
    "file": "car-key-1.jpg",
    "truth": "car-key",
    "top": [
-    "car-key 33%",
-    "shaver 22%",
-    "watch 8%"
+    "car-key 34%",
+    "shaver 18%",
+    "watch 7%"
    ],
    "top1": true,
    "top3": true
@@ -522,9 +522,9 @@
    "file": "car-key-3.jpg",
    "truth": "car-key",
    "top": [
-    "car-key 95%",
-    "mouse-keyboard 1%",
-    "earbuds 1%"
+    "car-key 97%",
+    "heated-clothing 1%",
+    "mouse-keyboard 1%"
    ],
    "top1": true,
    "top3": true
@@ -544,9 +544,9 @@
    "file": "handheld-fan-2.jpg",
    "truth": "handheld-fan",
    "top": [
-    "handheld-fan 73%",
-    "hair-dryer 14%",
-    "mouse-keyboard 3%"
+    "handheld-fan 60%",
+    "hair-dryer 26%",
+    "massage-gun 3%"
    ],
    "top1": true,
    "top3": true
@@ -555,9 +555,9 @@
    "file": "camera-1.jpg",
    "truth": "camera",
    "top": [
-    "camera 98%",
-    "coin-cell 0%",
-    "glucose-sensor 0%"
+    "camera 99%",
+    "loose-9v 0%",
+    "phone 0%"
    ],
    "top1": true,
    "top3": true
@@ -566,9 +566,9 @@
    "file": "camera-2.jpg",
    "truth": "camera",
    "top": [
-    "camera 81%",
-    "bluetooth-speaker 10%",
-    "baby-monitor 3%"
+    "camera 80%",
+    "bluetooth-speaker 13%",
+    "tablet 2%"
    ],
    "top1": true,
    "top3": true
@@ -577,9 +577,9 @@
    "file": "camera-3.jpg",
    "truth": "camera",
    "top": [
-    "camera 96%",
-    "bluetooth-speaker 1%",
-    "phone 1%"
+    "camera 98%",
+    "bluetooth-speaker 0%",
+    "phone 0%"
    ],
    "top1": true,
    "top3": true
@@ -588,9 +588,9 @@
    "file": "tablet-1.jpg",
    "truth": "tablet",
    "top": [
-    "tablet 90%",
-    "laptop 8%",
-    "power-bank 0%"
+    "laptop 55%",
+    "tablet 43%",
+    "phone 1%"
    ],
    "top1": true,
    "top3": true
@@ -599,9 +599,9 @@
    "file": "tablet-3.jpg",
    "truth": "tablet",
    "top": [
-    "tablet 91%",
+    "tablet 90%",
     "laptop 4%",
-    "kids-electronic-toy 1%"
+    "phone 3%"
    ],
    "top1": true,
    "top3": true
@@ -611,8 +611,8 @@
    "truth": "power-tool-battery",
    "top": [
     "power-tool-battery 100%",
-    "electric-lighter 0%",
-    "hair-dryer 0%"
+    "shaver 0%",
+    "electric-lighter 0%"
    ],
    "top1": true,
    "top3": true
@@ -621,20 +621,20 @@
    "file": "power-tool-battery-2.jpg",
    "truth": "power-tool-battery",
    "top": [
-    "massage-gun 46%",
-    "vape-pod 31%",
-    "power-tool-battery 13%"
+    "power-tool-battery 95%",
+    "massage-gun 5%",
+    "shaver 0%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "power-tool-battery-3.jpg",
    "truth": "power-tool-battery",
    "top": [
-    "power-tool-battery 92%",
-    "massage-gun 4%",
-    "robot-vacuum 2%"
+    "power-tool-battery 88%",
+    "massage-gun 9%",
+    "robot-vacuum 1%"
    ],
    "top1": true,
    "top3": true
@@ -655,8 +655,8 @@
    "truth": "solar-garden-light",
    "top": [
     "solar-garden-light 98%",
-    "other:bottle 1%",
-    "fairy-lights-battery 1%"
+    "fairy-lights-battery 1%",
+    "other:bottle 0%"
    ],
    "top1": true,
    "top3": true
@@ -676,18 +676,18 @@
    "file": "musical-card-1.jpg",
    "truth": "musical-card",
    "top": [
-    "car-key 64%",
-    "glucose-sensor 19%",
-    "musical-card 3%"
+    "musical-card 82%",
+    "car-key 12%",
+    "glucose-sensor 1%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "other_bottle-1.jpg",
    "truth": "other:bottle",
    "top": [
-    "other:bottle 99%",
+    "other:bottle 98%",
     "other:packaging 1%",
     "electric-toothbrush 0%"
    ],
@@ -698,9 +698,9 @@
    "file": "other_bottle-2.jpg",
    "truth": "other:bottle",
    "top": [
-    "other:food 39%",
-    "other:bottle 17%",
-    "other:packaging 11%"
+    "other:food 59%",
+    "other:bottle 14%",
+    "vape-disposable 13%"
    ],
    "top1": false,
    "top3": true
@@ -709,20 +709,20 @@
    "file": "other_bottle-3.jpg",
    "truth": "other:bottle",
    "top": [
-    "other:packaging 25%",
-    "other:bottle 23%",
-    "loose-li-ion 16%"
+    "other:bottle 34%",
+    "coin-cell 21%",
+    "loose-aa 14%"
    ],
-   "top1": false,
+   "top1": true,
    "top3": true
   },
   {
    "file": "other_packaging-2.jpg",
    "truth": "other:packaging",
    "top": [
-    "other:packaging 81%",
-    "ebike-battery 4%",
-    "robot-vacuum 2%"
+    "other:packaging 95%",
+    "other:furniture 1%",
+    "robot-vacuum 1%"
    ],
    "top1": true,
    "top3": true
@@ -731,7 +731,7 @@
    "file": "other_packaging-3.jpg",
    "truth": "other:packaging",
    "top": [
-    "other:packaging 99%",
+    "other:packaging 100%",
     "other:food 0%",
     "phone 0%"
    ],
